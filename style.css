@@ -1,0 +1,146 @@
+:root {
+  --width: 600px;
+  --height: 400px;
+  --bannerHeight: calc((400 / 600) * 100vw);
+  --cta-clr: #ffe20b;
+  --cta-hov-clr: #fff;
+  --bg-clr: #dc0332;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  max-width: var(--width);
+  max-height: var(--height);
+}
+
+.full-width {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+img, video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.banner {
+  position: relative;
+  width: 100vw;
+  max-width: var(--width);
+  /* height: var(--bannerHeight); */
+  max-height: var(--height);
+  cursor: pointer;
+  overflow: hidden;
+  background: var(--bg-clr);
+  z-index: 1;
+}
+
+#clickUrl {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  font-size: 0;
+  display: block;
+}
+
+.hover-content {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.static {
+  position: relative;
+}
+
+video {
+  width: 100%;
+}
+
+.left-side {
+  transition: transform 0.5s ease-in-out;
+  transform: translateX(-60%);
+}
+.right-side {
+  transition: transform 0.5s ease-in-out;
+  transform: translateX(85%);
+}
+
+.copy-1-box {
+  position: absolute;
+  z-index: 1;
+  width: calc((315 / 600) * 100%);
+  top: calc((47 / 400) * 100%);
+  left: calc((121 / 600) * 100%);
+  transition: transform 0.5s ease-in-out;
+  transform: translateX(160%);
+}
+.copy-1 {
+  width: 100%;
+  position: relative;
+  animation: pulse 0.8s ease-in-out alternate infinite;
+}
+
+.cta-bg {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: calc((128 / 600) * 100%);
+  height: calc((41 / 400) * 100%);
+  top: calc((352 / 400) * 100%);
+  left: calc((464 / 600) * 100%);
+  background-color: var(--cta-clr);
+  transition: background-color 0.5s ease-in-out;
+}
+.cta-arrow {
+  width: calc((6 / 600) * 100%);
+  top: calc((371 / 400) * 100%);
+  left: calc((558 / 600) * 100%);
+  animation: arrow 0.6s ease-in-out alternate infinite;
+}
+
+#container.hover .hover-content {
+  opacity: 1;
+}
+
+#container.hover .copy-1-box {
+  transform: translateX(0);
+}
+
+#container.hover .left-side, #container.hover .right-side {
+  transform: translateX(0);
+}
+
+/* #container.hover .cta-bg {
+  background-color: var(--cta-hov-clr);
+} */
+
+@keyframes arrow {
+  from {
+    transform: translateX(0) rotate(-0.1deg);
+  }
+  to {
+    transform: translateX(80%) rotate(-0.1deg);
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1) rotate(-0.1deg);
+  }
+  to {
+    transform: scale(0.95) rotate(-0.1deg);
+  }
+}

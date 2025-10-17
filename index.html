@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="container" class="banner">
+      <a id="clickUrl" href="#">
+        <video id="video" class="video" autoplay="true" playsinline muted loop="true" src="media/video.mp4"></video>
+        <div class="full-width hover-content">
+          <img class="full-width bg-hover" src="media/bg.jpg" alt="" />
+          <div class="copy-1-box">
+            <img class="copy-1" src="media/copy-1.png" alt="" />
+          </div>
+          <img class="full-width left-side" src="media/left-side.png" alt="" />
+          <img class="full-width right-side" src="media/right-side.png" alt="" />
+        </div>
+        <div class="cta-bg"></div>
+        <img class="full-width static" src="media/static.png" alt="" />
+        <img class="cta-arrow" src="media/arrow.png" alt="" />
+      </a>
+    </div>
+    <script type="text/javascript" defer>
+      var clickTag = "https://www.wp.pl/";
+      var clickArea1 = document.getElementById("clickUrl");
+      clickArea1.onclick = function () {
+        window.open(clickTag, "_blank");
+      };
+
+      var container = document.getElementById("container");
+      var video = document.getElementById('video');
+      var hoverActive = false;
+      window.addEventListener("load", ()=>{
+        video.addEventListener('timeupdate', (e)=>{
+          if(video.currentTime > 6.7 && video.currentTime < 7.3 && !hoverActive) {
+            hoverActive = true;
+            container.classList.add('hover');
+            setTimeout(()=>{
+              video.currentTime = 0;
+              video.play();
+              hoverActive = false;
+              setTimeout(()=>{
+                  container.classList.remove('hover');
+              },100);
+            },4000);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
